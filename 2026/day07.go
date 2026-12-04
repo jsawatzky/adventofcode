@@ -6,4 +6,6 @@ package main
 // Total time:
 
 func day07() {
+	input := ReadInput("day07")
+	_ = input
 }

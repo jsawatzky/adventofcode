@@ -12,7 +12,7 @@ import (
 // Total time: 18:40
 
 func day02() {
-	input := strings.TrimSpace(ReadInput("day02"))
+	input := ReadInput("day02")
 
 	pat := "roygbv"
 
