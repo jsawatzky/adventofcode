@@ -1,3 +1,6 @@
 .aocdlconfig
 inputs
 tests
+
+vendor
+.venv
