@@ -41,7 +41,7 @@ func day10() {
 	for i, region := range regions {
 		total := 0
 		for j, r := range region.Robots {
-			tmp := AStar(region.Paths, r, region.Shelters[j])
+			tmp, _ := AStar(region.Paths, r, region.Shelters[j])
 			total += tmp
 		}
 		totals[i] = total
@@ -90,7 +90,7 @@ func NewRegion(input []string) *Region {
 	return ret
 }
 
-func AStar(nodes map[Pair]struct{}, start, goal Pair) int {
+func AStar(nodes map[Pair]struct{}, start, goal Pair) (int, bool) {
 	open := &ScoredPointHeap{}
 	heap.Init(open)
 	heap.Push(open, ScoredPoint{P: start, Score: Dist(start, goal)})
@@ -101,7 +101,7 @@ func AStar(nodes map[Pair]struct{}, start, goal Pair) int {
 	for open.Len() > 0 {
 		cur := heap.Pop(open).(ScoredPoint)
 		if cur.P == goal {
-			return minScore[goal]
+			return minScore[goal], true
 		}
 		for _, n := range []Pair{P(cur.P.X-1, cur.P.Y), P(cur.P.X+1, cur.P.Y), P(cur.P.X, cur.P.Y-1), P(cur.P.X, cur.P.Y+1)} {
 			if _, ok := nodes[n]; !ok {
@@ -118,7 +118,7 @@ func AStar(nodes map[Pair]struct{}, start, goal Pair) int {
 			}
 		}
 	}
-	panic("no path")
+	return 0, false
 }
 
 func (r *Region) AStar() int {
